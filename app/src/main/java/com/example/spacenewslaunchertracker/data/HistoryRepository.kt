@@ -7,10 +7,11 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import okhttp3.Cache
 import okhttp3.CacheControl
+import okhttp3.Interceptor
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import java.io.File
-import java.time.Instant
+import java.time.Clock
 import java.util.concurrent.TimeUnit
 
 /**
@@ -24,13 +25,22 @@ import java.util.concurrent.TimeUnit
  *
  * The file is 5 MB, so it is fetched only when the History tab is first opened, kept on disk
  * for a day, and then revalidated with its ETag: an unchanged file costs a 304 and no body.
+ *
+ * @param interceptors extra application interceptors, ahead of the cache; see
+ *   `SpaceRepository`.
+ * @param clock time for error timestamps.
  */
-class HistoryRepository(cacheDir: File) {
+class HistoryRepository(
+    cacheDir: File,
+    interceptors: List<Interceptor> = emptyList(),
+    private val clock: Clock = Clock.systemUTC(),
+) {
 
     private val http = OkHttpClient.Builder()
         .cache(Cache(File(cacheDir, "history-http"), HTTP_CACHE_BYTES))
         // A 5 MB body on a slow connection needs longer than the 20 s the feeds get.
         .callTimeout(90, TimeUnit.SECONDS)
+        .apply { interceptors.forEach(::addInterceptor) }
         .addNetworkInterceptor { chain ->
             // GCAT sends validators but no freshness lifetime; impose one so a day's worth of
             // app starts never touch the network, while the ETag keeps revalidation cheap.
@@ -54,7 +64,7 @@ class HistoryRepository(cacheDir: File) {
      */
     suspend fun history(revalidate: Boolean = false): LaunchHistory = mutex.withLock {
         if (!revalidate) cached?.let { return it }
-        val attemptedAt = Instant.now()
+        val attemptedAt = clock.instant()
         try {
             withContext(Dispatchers.IO) { fetch(revalidate) }.also { cached = it }
         } catch (cancelled: CancellationException) {

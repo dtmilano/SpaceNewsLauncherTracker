@@ -5,10 +5,11 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import okhttp3.Cache
+import okhttp3.Interceptor
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import java.io.File
-import java.time.Instant
+import java.time.Clock
 import java.util.concurrent.TimeUnit
 
 /**
@@ -22,8 +23,16 @@ import java.util.concurrent.TimeUnit
  *
  * A larger `limit` is a superset of a smaller one, so one fetch at the largest requested
  * size serves every slider position below it.
+ *
+ * @param interceptors extra application interceptors, ahead of the cache; tests pass one
+ *   that answers from recorded responses so no request leaves the device.
+ * @param clock time for cache freshness and error timestamps.
  */
-class SpaceRepository(cacheDir: File) {
+class SpaceRepository(
+    cacheDir: File,
+    interceptors: List<Interceptor> = emptyList(),
+    private val clock: Clock = Clock.systemUTC(),
+) {
 
     private val json = Json {
         ignoreUnknownKeys = true
@@ -33,6 +42,7 @@ class SpaceRepository(cacheDir: File) {
     private val http = OkHttpClient.Builder()
         .cache(Cache(File(cacheDir, "http"), HTTP_CACHE_BYTES))
         .callTimeout(20, TimeUnit.SECONDS)
+        .apply { interceptors.forEach(::addInterceptor) }
         .addNetworkInterceptor { chain ->
             // Neither API sends usable cache headers, so we impose our own freshness window.
             chain.proceed(chain.request())
@@ -58,7 +68,7 @@ class SpaceRepository(cacheDir: File) {
             val body = get(url, source = LL2_NAME)
             json.decodeFromString<LaunchListResponse>(body).results.map { it.toDomain() }
         }
-        launches = Entry(FETCH_BATCH, fetched, System.currentTimeMillis())
+        launches = Entry(FETCH_BATCH, fetched, clock.millis())
         return fetched.take(limit)
     }
 
@@ -70,7 +80,7 @@ class SpaceRepository(cacheDir: File) {
             val body = get(url, source = SNAPI_NAME)
             json.decodeFromString<ArticleListResponse>(body).results.map { it.toDomain() }
         }
-        news = Entry(FETCH_BATCH, fetched, System.currentTimeMillis())
+        news = Entry(FETCH_BATCH, fetched, clock.millis())
         return fetched.take(limit)
     }
 
@@ -107,7 +117,7 @@ class SpaceRepository(cacheDir: File) {
      * error's technical details need. Cancellation passes through untouched.
      */
     private suspend fun <T> fetching(source: String, url: String, block: () -> T): T {
-        val attemptedAt = Instant.now()
+        val attemptedAt = clock.instant()
         return try {
             withContext(Dispatchers.IO) { block() }
         } catch (cancelled: CancellationException) {
@@ -119,7 +129,7 @@ class SpaceRepository(cacheDir: File) {
 
     private fun <T> Entry<T>.isUsableFor(requestedLimit: Int): Boolean =
         limit >= requestedLimit &&
-            System.currentTimeMillis() - fetchedAtMillis < FRESHNESS_MILLIS
+            clock.millis() - fetchedAtMillis < FRESHNESS_MILLIS
 
     private companion object {
         const val LL2_BASE = "https://ll.thespacedevs.com"

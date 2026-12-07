@@ -20,6 +20,7 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -49,6 +50,9 @@ import java.time.Instant
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
+        // Debug builds only: recorded API responses and a frozen clock when the launch intent
+        // asks for them. A no-op in release builds. Must run before the ViewModel exists.
+        DevEnvironment.configure(this, intent)
         super.onCreate(savedInstanceState)
         launchSplashRocket()
         enableEdgeToEdge()
@@ -56,9 +60,11 @@ class MainActivity : ComponentActivity() {
         setContent {
             // Respect the system "remove animations" setting: the starfield and the ignition
             // glow read this through `LocalAmbientMotion` and hold still when it is off.
-            val ambientMotion = remember { animationsEnabled() }
+            val ambientMotion = remember { AppEnvironment.ambientMotion ?: animationsEnabled() }
             SpaceNewsLauncherTrackerTheme(ambientMotion = ambientMotion) {
-                SpaceTrackerApp()
+                CompositionLocalProvider(LocalAppClock provides AppEnvironment.clock) {
+                    SpaceTrackerApp()
+                }
             }
         }
     }
@@ -83,7 +89,7 @@ class MainActivity : ComponentActivity() {
      */
     private fun launchSplashRocket() {
         splashScreen.setOnExitAnimationListener { splashView ->
-            if (!animationsEnabled()) {
+            if (!(AppEnvironment.ambientMotion ?: animationsEnabled())) {
                 splashView.remove()
                 return@setOnExitAnimationListener
             }
@@ -154,14 +160,15 @@ private fun SpaceTrackerApp(viewModel: AppViewModel = viewModel()) {
     // The only clock in the app. When "Live countdown" is off it is sampled once per
     // composition instead of every second; either way it reads from the device clock and
     // never triggers a network call.
-    var now by remember { mutableStateOf(Instant.now()) }
+    val clock = LocalAppClock.current
+    var now by remember { mutableStateOf(clock.instant()) }
     LaunchedEffect(display.liveCountdown) {
-        if (!display.liveCountdown) {
-            now = Instant.now()
+        if (!display.liveCountdown || !AppEnvironment.liveClock) {
+            now = clock.instant()
             return@LaunchedEffect
         }
         while (true) {
-            now = Instant.now()
+            now = clock.instant()
             delay(1_000)
         }
     }

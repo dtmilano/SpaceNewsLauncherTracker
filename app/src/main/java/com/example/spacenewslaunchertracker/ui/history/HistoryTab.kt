@@ -59,6 +59,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.example.spacenewslaunchertracker.LocalAppClock
 import com.example.spacenewslaunchertracker.data.HistoryState
 import com.example.spacenewslaunchertracker.data.LaunchCountry
 import com.example.spacenewslaunchertracker.data.LaunchHistory
@@ -134,7 +135,8 @@ private fun HistoryContent(
     onRetry: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val today = remember { LocalDate.now(ZoneOffset.UTC).toEpochDay().toInt() }
+    val clock = LocalAppClock.current
+    val today = remember(clock) { LocalDate.now(clock.withZone(ZoneOffset.UTC)).toEpochDay().toInt() }
     // A little air either side of the data so the first and last launches are not on the edge.
     val bounds = remember(history) {
         TimelineWindow(history.firstDay - 120f, maxOf(today, history.lastDay) + 120f)
@@ -255,6 +257,7 @@ private fun HistoryContent(
                 history = history,
                 window = window,
                 bounds = bounds,
+                today = today,
                 selectedDay = selectedDay,
                 byCountry = byCountry,
                 highlighted = highlighted,
@@ -461,6 +464,7 @@ private fun ChartCard(
     history: LaunchHistory,
     window: TimelineWindow,
     bounds: TimelineWindow,
+    today: Int,
     selectedDay: Int,
     byCountry: Boolean,
     highlighted: Milestone?,
@@ -468,7 +472,7 @@ private fun ChartCard(
     onTransform: (focus: Float, zoom: Float, pan: Float) -> Unit,
 ) {
     val first = LocalDate.ofEpochDay(maxOf(window.start, history.firstDay.toFloat()).toLong()).year
-    val last = LocalDate.ofEpochDay(minOf(window.end, LocalDate.now(ZoneOffset.UTC).toEpochDay().toFloat()).toLong()).year
+    val last = LocalDate.ofEpochDay(minOf(window.end, today.toFloat()).toLong()).year
     Card(
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.92f),

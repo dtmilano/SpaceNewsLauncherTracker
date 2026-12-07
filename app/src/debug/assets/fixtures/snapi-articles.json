@@ -1,0 +1,577 @@
+{
+ "count": 37114,
+ "next": "https://api.spaceflightnewsapi.net/v4/articles/?limit=30&offset=30&ordering=-published_at",
+ "previous": null,
+ "results": [
+  {
+   "id": 41065,
+   "title": "What’s Happening in Space Policy December 6-12, 2026",
+   "authors": [
+    {
+     "name": "Marcia Smith",
+     "socials": null
+    }
+   ],
+   "url": "https://spacepolicyonline.com/news/whats-happening-in-space-policy-december-6-12-2026/",
+   "image_url": null,
+   "news_site": "SpacePolicyOnline.com",
+   "summary": "Here is SpacePolicyOnline.com’s list of space policy events for the week of December 6-12, 2026 and any insight we can offer about them. The House and Senate are in session […]",
+   "published_at": "2026-12-06T22:40:40Z",
+   "updated_at": "2026-12-06T22:50:18.832118Z",
+   "featured": false,
+   "launches": [],
+   "events": []
+  },
+  {
+   "id": 41064,
+   "title": "Launch of DLR’s Reusable Rocket Stage Demonstrator Slips to May 2027",
+   "authors": [
+    {
+     "name": "European Spaceflight",
+     "socials": null
+    }
+   ],
+   "url": "https://europeanspaceflight.com/launch-of-dlrs-reusable-rocket-stage-demonstrator-slips-to-may-2027/",
+   "image_url": null,
+   "news_site": "European Spaceflight",
+   "summary": "As the German aerospace agency DLR conducts a final round of testing of its Reusability Flight Experiment (ReFEx), it has announced that it is targeting May 2027 for the demonstrator’s launch. The flight had previously been expected to take place before the end of 2026. In a 3 December update, DLR revealed that ReFEx is […]\nThe post Launch of DLR’s Reusable Rocket Stage Demonstrator Slips to May 2027 appeared first on European Spaceflight.",
+   "published_at": "2026-12-06T06:00:31Z",
+   "updated_at": "2026-12-06T06:10:22.210069Z",
+   "featured": false,
+   "launches": [],
+   "events": []
+  },
+  {
+   "id": 41063,
+   "title": "APOD: 2026 December 6: Parker: Sounds of the Solar Wind",
+   "authors": [
+    {
+     "name": "NASA",
+     "socials": null
+    }
+   ],
+   "url": "https://science.nasa.gov/image-article/apod-2026-december-6-parker-sounds-of-the-solar-wind/",
+   "image_url": null,
+   "news_site": "NASA",
+   "summary": "APOD Science APOD APOD: 2026 December 6: Parker:… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss   APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. To view this […]",
+   "published_at": "2026-12-06T05:05:00Z",
+   "updated_at": "2026-12-06T05:50:10.874165Z",
+   "featured": false,
+   "launches": [],
+   "events": []
+  },
+  {
+   "id": 41062,
+   "title": "Live coverage: SpaceX to launch intelligence-gathering satellites for the NRO",
+   "authors": [
+    {
+     "name": "Will Robinson-Smith",
+     "socials": null
+    }
+   ],
+   "url": "https://spaceflightnow.com/2026/12/05/live-coverage-spacex-to-launch-intelligence-gathering-satellites-for-the-nro/",
+   "image_url": null,
+   "news_site": "Spaceflight Now",
+   "summary": "This will be the fifth mission of 2026 supporting the NRO’s low Earth orbit constellation. Liftoff from pad 4E at Vandenberg Space Force Base is scheduled for 1 p.m. PST (4 p.m. EST / 2100 UTC). ",
+   "published_at": "2026-12-05T18:44:12Z",
+   "updated_at": "2026-12-05T18:50:30.294272Z",
+   "featured": false,
+   "launches": [],
+   "events": []
+  },
+  {
+   "id": 41061,
+   "title": "ESA to Redirect €260M From Existing Programmes to Fund New Exploration Projects",
+   "authors": [
+    {
+     "name": "European Spaceflight",
+     "socials": null
+    }
+   ],
+   "url": "https://europeanspaceflight.com/esa-to-redirect-e260m-from-existing-programmes-to-fund-new-exploration-projects/",
+   "image_url": null,
+   "news_site": "European Spaceflight",
+   "summary": "The European Space Agency (ESA) will ask its member states to approve the redirection of €260 million in existing funding to support a new set of exploration priorities. The funding will be drawn from three existing exploration programmes in which resources have been freed up as a result of decisions taken by the United States. […]\nThe post ESA to Redirect €260M From Existing Programmes to Fund New Exploration Projects appeared first on European Spaceflight.",
+   "published_at": "2026-12-05T06:00:50Z",
+   "updated_at": "2026-12-05T06:10:15.131100Z",
+   "featured": false,
+   "launches": [],
+   "events": []
+  },
+  {
+   "id": 41060,
+   "title": "APOD: 2026 December 5 – MESSENGER’s First Day",
+   "authors": [
+    {
+     "name": "NASA",
+     "socials": null
+    }
+   ],
+   "url": "https://science.nasa.gov/image-article/apod-2011-october-8-messengers-first-day-2/",
+   "image_url": null,
+   "news_site": "NASA",
+   "summary": "APOD Science APOD APOD: 2026 December 5 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss   APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. MESSENGER’s First Day […]",
+   "published_at": "2026-12-05T05:05:00Z",
+   "updated_at": "2026-12-05T05:40:09.991133Z",
+   "featured": false,
+   "launches": [],
+   "events": []
+  },
+  {
+   "id": 41059,
+   "title": "Blue Origin fires up first New Glenn GS2 on historic B-2 stand",
+   "authors": [
+    {
+     "name": "Chris Bergin",
+     "socials": null
+    }
+   ],
+   "url": "https://www.nasaspaceflight.com/2026/12/blue-origin-new-glenn-gs2-historic-b-2-stand/",
+   "image_url": null,
+   "news_site": "NASASpaceflight",
+   "summary": "Blue Origin has completed the first hotfire of a New Glenn second stage (GS2) at…\nThe post Blue Origin fires up first New Glenn GS2 on historic B-2 stand appeared first on NASASpaceFlight.com.",
+   "published_at": "2026-12-05T04:50:41Z",
+   "updated_at": "2026-12-05T05:00:19.368076Z",
+   "featured": false,
+   "launches": [],
+   "events": []
+  },
+  {
+   "id": 41058,
+   "title": "National Academies: NASA Goddard Needs A Vision, Trust Restored",
+   "authors": [
+    {
+     "name": "Marcia Smith",
+     "socials": null
+    }
+   ],
+   "url": "https://spacepolicyonline.com/news/national-academies-nasa-goddard-needs-a-vision-trust-restored/",
+   "image_url": null,
+   "news_site": "SpacePolicyOnline.com",
+   "summary": "A new report from the National Academies of Sciences, Engineering, and Medicine calls on NASA’s Goddard Space Flight Center to focus on restoring trust after the past two years of […]",
+   "published_at": "2026-12-05T03:05:15Z",
+   "updated_at": "2026-12-05T03:10:35.743992Z",
+   "featured": false,
+   "launches": [],
+   "events": []
+  },
+  {
+   "id": 41057,
+   "title": "Sols 5091-5096: The Little Camera That Could",
+   "authors": [
+    {
+     "name": "NASA",
+     "socials": null
+    }
+   ],
+   "url": "https://science.nasa.gov/blog/sols-5091-5096-the-little-camera-that-could/",
+   "image_url": null,
+   "news_site": "NASA",
+   "summary": "Written by Michelle Minitti, MAHLI Deputy Principal Investigator Earth planning date: Friday, Dec. 4, 2026 When Curiosity descended into Gale Crater more than 14 years ago, a small camera on the underbelly of the rover — the Mars Descent Imager (MARDI) — was tasked with creating a movie of the descent. From the time the […]",
+   "published_at": "2026-12-05T00:20:06Z",
+   "updated_at": "2026-12-05T00:40:12.617063Z",
+   "featured": false,
+   "launches": [],
+   "events": []
+  },
+  {
+   "id": 41056,
+   "title": "SpaceX launches Canadian radar-imaging satellites from Cape Canaveral",
+   "authors": [
+    {
+     "name": "Houston Harwood",
+     "socials": null
+    }
+   ],
+   "url": "https://spaceflightnow.com/2026/12/04/spacex-launches-canadian-radar-imaging-satellites-from-cape-canaveral/",
+   "image_url": null,
+   "news_site": "Spaceflight Now",
+   "summary": "The Falcon 9 roared above Space Launch Complex 40 at Cape Canaveral Space Force Station on time, at 7:55 a.m. EST (1255 UTC), before tilting into a northeasterly trajectory and accelerating to more than 20 times the speed of sound, powering its payloads to their destination orbits. Along with the two radar-imaging spacecraft, the rocket carried three smaller ride-share satellites and deployed all five craft over the course of the roughly two-hour mission. ",
+   "published_at": "2026-12-04T21:48:47Z",
+   "updated_at": "2026-12-04T21:50:28.416923Z",
+   "featured": false,
+   "launches": [],
+   "events": []
+  },
+  {
+   "id": 41055,
+   "title": "Ship 43 set for static fire as Booster 24 preps for KSC",
+   "authors": [
+    {
+     "name": "Ryan Weber",
+     "socials": null
+    }
+   ],
+   "url": "https://www.nasaspaceflight.com/2026/12/ship-43-static-fire-booster-24-ksc/",
+   "image_url": null,
+   "news_site": "NASASpaceflight",
+   "summary": "Less than a month after Flight 15, SpaceX is slated to static-fire Ship 43 for…\nThe post Ship 43 set for static fire as Booster 24 preps for KSC appeared first on NASASpaceFlight.com.",
+   "published_at": "2026-12-04T21:08:03Z",
+   "updated_at": "2026-12-04T21:10:14.029742Z",
+   "featured": false,
+   "launches": [],
+   "events": []
+  },
+  {
+   "id": 41054,
+   "title": "Artemis III Crew Inspects Orion",
+   "authors": [
+    {
+     "name": "NASA",
+     "socials": null
+    }
+   ],
+   "url": "https://www.nasa.gov/image-article/artemis-iii-crew-inspects-orion/",
+   "image_url": null,
+   "news_site": "NASA",
+   "summary": "In this Nov. 17, 2026, photo, NASA astronauts Randy Bresnick (left) and Frank Rubio (middle left), ESA (European Space Agency) astronaut Luca Parmitano (middle right), and NASA astronaut Andre Douglas (right) smile as they inspect an Orion spacecraft window panel. During the Artemis III mission, the crew members will conduct critical rendezvous and docking tests […]",
+   "published_at": "2026-12-04T17:19:39Z",
+   "updated_at": "2026-12-04T17:20:31.796968Z",
+   "featured": false,
+   "launches": [],
+   "events": []
+  },
+  {
+   "id": 41053,
+   "title": "NASA, Italy to Provide Update on Moon Base Plans",
+   "authors": [
+    {
+     "name": "NASA",
+     "socials": null
+    }
+   ],
+   "url": "https://www.nasa.gov/news-release/nasa-italy-to-provide-update-on-moon-base-plans/",
+   "image_url": null,
+   "news_site": "NASA",
+   "summary": "NASA will participate in Italian Space Day, hosted by the Embassy of Italy in Washington on Tuesday, Dec. 8, to share progress toward a sustained presence on the lunar surface with international and commercial partners. The agency’s delegation, led by NASA Administrator Jared Isaacman, will take part in the following activities during the day (all […]",
+   "published_at": "2026-12-04T15:22:27Z",
+   "updated_at": "2026-12-04T15:30:23.754551Z",
+   "featured": false,
+   "launches": [],
+   "events": []
+  },
+  {
+   "id": 41052,
+   "title": "Spain Awards Hisdesat €2.48 Million Military Satellite Imagery Contract",
+   "authors": [
+    {
+     "name": "European Spaceflight",
+     "socials": null
+    }
+   ],
+   "url": "https://europeanspaceflight.com/spain-awards-hisdesat-e2-48-million-military-satellite-imagery-contract/",
+   "image_url": null,
+   "news_site": "European Spaceflight",
+   "summary": "Spain’s Ministry of Defence has awarded a €2.48 million contract to Hisdesat, a Spanish satellite operator in which the ministry indirectly holds a 29.9% stake through the state-owned engineering company ISDEFE. Announced on 3 December, the contract is the first awarded under a €7.44 million framework agreement secured to Hisdesat in early October. The agreement […]\nThe post Spain Awards Hisdesat €2.48 Million Military Satellite Imagery Contract appeared first on European Spaceflight.",
+   "published_at": "2026-12-04T15:04:15Z",
+   "updated_at": "2026-12-04T15:10:15.722862Z",
+   "featured": false,
+   "launches": [],
+   "events": []
+  },
+  {
+   "id": 41051,
+   "title": "NASA Volunteers Tracked Artemis II, Could Help Future Missions",
+   "authors": [
+    {
+     "name": "NASA",
+     "socials": null
+    }
+   ],
+   "url": "https://www.nasa.gov/technology/space-comms/nasa-volunteers-tracked-artemis-ii-could-help-future-missions/",
+   "image_url": null,
+   "news_site": "NASA",
+   "summary": "As NASA prepares for future Artemis missions and a sustained human presence on the Moon, the agency is evaluating new ways to expand the capabilities that keep spacecraft connected to Earth. An analysis of data collected during the Artemis II volunteer tracking campaign shows organizations around the world can successfully track crewed spacecraft traveling beyond […]",
+   "published_at": "2026-12-04T15:01:22Z",
+   "updated_at": "2026-12-04T15:10:13.300249Z",
+   "featured": false,
+   "launches": [],
+   "events": []
+  },
+  {
+   "id": 41049,
+   "title": "APOD: 2026 December 4 – Northern Mercury from BepiColombo",
+   "authors": [
+    {
+     "name": "NASA",
+     "socials": null
+    }
+   ],
+   "url": "https://science.nasa.gov/image-article/apod-2026-december-4-northern-mercury-from-bepicolombo/",
+   "image_url": null,
+   "news_site": "NASA",
+   "summary": "APOD Science APOD APOD: 2026 December 4 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss   APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. Northern Mercury from […]",
+   "published_at": "2026-12-04T05:05:00Z",
+   "updated_at": "2026-12-04T05:50:12.722276Z",
+   "featured": false,
+   "launches": [],
+   "events": []
+  },
+  {
+   "id": 41050,
+   "title": "Major Storm Soaks Southern California",
+   "authors": [
+    {
+     "name": "NASA",
+     "socials": null
+    }
+   ],
+   "url": "https://science.nasa.gov/earth/earth-observatory/major-storm-soaks-southern-california/",
+   "image_url": null,
+   "news_site": "NASA",
+   "summary": "A low-pressure system intensified over record-warm coastal waters and delivered extreme rainfall to coastal, mountain, and desert regions.",
+   "published_at": "2026-12-04T05:01:00Z",
+   "updated_at": "2026-12-04T05:50:12.741628Z",
+   "featured": false,
+   "launches": [],
+   "events": []
+  },
+  {
+   "id": 41048,
+   "title": "SpaceX Falcon 9 rocket to launch Canadian radar-imaging satellites from Cape Canaveral",
+   "authors": [
+    {
+     "name": "Houston Harwood",
+     "socials": null
+    }
+   ],
+   "url": "https://spaceflightnow.com/2026/12/04/spacex-falcon-9-rocket-to-launch-canadian-radar-imaging-satellites-from-cape-canaveral/",
+   "image_url": null,
+   "news_site": "Spaceflight Now",
+   "summary": "Liftoff of the Falcon 9 on the MDA Chorus mission from pad 40 at Cape Canaveral Space Force Station is scheduled for 7:55 a.m. EST (1255 UTC), at the opening of a 29-minute window. ",
+   "published_at": "2026-12-04T01:38:38Z",
+   "updated_at": "2026-12-04T01:40:27.471323Z",
+   "featured": false,
+   "launches": [],
+   "events": []
+  },
+  {
+   "id": 41047,
+   "title": "Lori Glaze, NASA’s Head of Human Spaceflight, To Retire",
+   "authors": [
+    {
+     "name": "Marcia Smith",
+     "socials": null
+    }
+   ],
+   "url": "https://spacepolicyonline.com/news/lori-glaze-nasas-head-of-human-spaceflight-to-retire/",
+   "image_url": null,
+   "news_site": "SpacePolicyOnline.com",
+   "summary": "NASA announced this afternoon that Lori Glaze will retire at the end of the month. Glaze heads the Human Spaceflight Mission Directorate that oversees the Artemis lunar program, the International […]",
+   "published_at": "2026-12-03T23:34:08Z",
+   "updated_at": "2026-12-03T23:40:18.363037Z",
+   "featured": false,
+   "launches": [],
+   "events": []
+  },
+  {
+   "id": 41046,
+   "title": "NASA Head of Human Spaceflight Lori Glaze to Retire After 19 Years",
+   "authors": [
+    {
+     "name": "NASA",
+     "socials": null
+    }
+   ],
+   "url": "https://www.nasa.gov/news-release/nasa-head-of-human-spaceflight-lori-glaze-to-retire-after-19-years/",
+   "image_url": null,
+   "news_site": "NASA",
+   "summary": "Dr. Lori Glaze, associate administrator for the Human Spaceflight Mission Directorate (HSMD) at NASA Headquarters in Washington, will retire, effective Thursday, Dec. 31. She has served the agency for more than 19 years. Glaze has led NASA’s human spaceflight endeavors during a pivotal time for the nation, as NASA returned Americans to the lunar environment […]",
+   "published_at": "2026-12-03T21:14:28Z",
+   "updated_at": "2026-12-03T21:20:17.707744Z",
+   "featured": false,
+   "launches": [],
+   "events": []
+  },
+  {
+   "id": 41045,
+   "title": "Europa Clipper completes flyby of Earth on way to Jupiter system",
+   "authors": [
+    {
+     "name": "Justin Davenport",
+     "socials": null
+    }
+   ],
+   "url": "https://www.nasaspaceflight.com/2026/12/europa-clipper-earth-flyby/",
+   "image_url": null,
+   "news_site": "NASASpaceflight",
+   "summary": "NASA’s Europa Clipper planetary mission, launched in October 2024 from Florida, flew past Earth on…\nThe post Europa Clipper completes flyby of Earth on way to Jupiter system appeared first on NASASpaceFlight.com.",
+   "published_at": "2026-12-03T21:01:59Z",
+   "updated_at": "2026-12-03T21:10:17.900447Z",
+   "featured": false,
+   "launches": [],
+   "events": []
+  },
+  {
+   "id": 41044,
+   "title": "Pixels & Parcels – Managing New Mexico’s Water with Landsat",
+   "authors": [
+    {
+     "name": "NASA",
+     "socials": null
+    }
+   ],
+   "url": "https://science.nasa.gov/earth/pixels-parcels-managing-new-mexicos-water-with-landsat/",
+   "image_url": null,
+   "news_site": "NASA",
+   "summary": "When water is scarce, knowing exactly how it’s been used can make all the difference.",
+   "published_at": "2026-12-03T19:27:00Z",
+   "updated_at": "2026-12-03T19:40:13.503510Z",
+   "featured": false,
+   "launches": [],
+   "events": []
+  },
+  {
+   "id": 41043,
+   "title": "Cimarron Selects AdaCore’s SPARK Pro for AURORA Resilient Space Middleware",
+   "authors": [
+    {
+     "name": "AdaCore",
+     "socials": null
+    }
+   ],
+   "url": "https://spacenews.com/cimarron-selects-adacores-spark-pro-for-aurora-resilient-space-middleware/",
+   "image_url": null,
+   "news_site": "SpaceNews",
+   "summary": "\nSPARK, the formally verifiable subset of the Ada language, has been adopted by Cimarron for the control-critical core of its Advanced Unified Runtime for On-orbit Resilient Applications product, AURORA, a […]\nThe post Cimarron Selects AdaCore’s SPARK Pro for AURORA Resilient Space Middleware appeared first on SpaceNews.",
+   "published_at": "2026-12-03T18:19:00Z",
+   "updated_at": "2026-12-03T18:20:34.388223Z",
+   "featured": false,
+   "launches": [],
+   "events": []
+  },
+  {
+   "id": 41042,
+   "title": "First Portion of NASA Hybrid Jet Engine Project Yields Successes",
+   "authors": [
+    {
+     "name": "NASA",
+     "socials": null
+    }
+   ],
+   "url": "https://www.nasa.gov/general/first-portion-nasa-hybrid-jet-engine-project/",
+   "image_url": null,
+   "news_site": "NASA",
+   "summary": "For years, NASA has worked with industry partners to enable a hybrid aircraft engine that runs more efficiently than modern best-in-class engines. Now, with the work at the halfway point, NASA is entering a new phase of its push to bring the technology to market as quickly as possible. When it launched roughly five years […]",
+   "published_at": "2026-12-03T18:00:00Z",
+   "updated_at": "2026-12-03T18:00:23.667642Z",
+   "featured": false,
+   "launches": [],
+   "events": []
+  },
+  {
+   "id": 41041,
+   "title": "I Am Artemis: Patricia Ortiz",
+   "authors": [
+    {
+     "name": "NASA",
+     "socials": null
+    }
+   ],
+   "url": "https://www.nasa.gov/centers-and-facilities/armstrong/i-am-artemis-patricia-ortiz/",
+   "image_url": null,
+   "news_site": "NASA",
+   "summary": "When the Orion capsule reentered Earth’s atmosphere during the historic Artemis II test flight, Patricia Ortiz was focused on the heat shield. Her team designed a system to collect shock-layer radiation data during atmospheric entry, helping improve astronaut safety for future missions. Ortiz is acting chief of Space Projects and Partnerships at NASA’s Armstrong Flight […]",
+   "published_at": "2026-12-03T17:00:00Z",
+   "updated_at": "2026-12-03T17:00:19.061854Z",
+   "featured": false,
+   "launches": [],
+   "events": []
+  },
+  {
+   "id": 41040,
+   "title": "The threats to space and the space industry in 2027",
+   "authors": [
+    {
+     "name": "SpaceNews Editor",
+     "socials": null
+    }
+   ],
+   "url": "https://spacenews.com/the-threats-to-space-and-the-space-industry-in-2027/",
+   "image_url": null,
+   "news_site": "SpaceNews",
+   "summary": "\nIn this episode, SpaceNews’ Jeff Foust talks with Even Rogers, the CEO of True Anomaly, and Ghonhee Lee, the CEO of Katalyst Space, at SpaceNews’ annual Icon awards. The two […]\nThe post The threats to space and the space industry in 2027 appeared first on SpaceNews.",
+   "published_at": "2026-12-03T16:44:38Z",
+   "updated_at": "2026-12-03T16:50:32.549833Z",
+   "featured": false,
+   "launches": [],
+   "events": []
+  },
+  {
+   "id": 41039,
+   "title": "Astronaut Installs IROSA",
+   "authors": [
+    {
+     "name": "NASA",
+     "socials": null
+    }
+   ],
+   "url": "https://www.nasa.gov/image-article/astronaut-installs-irosa/",
+   "image_url": null,
+   "news_site": "NASA",
+   "summary": "NASA astronaut Anil Menon installs an undeployed International Space Station Roll-Out Solar Array (IROSA) panel on the station’s exterior in this Nov. 5. 2026, photo. This final IROSA, in conjunction with seven others, increases the orbital lab’s available power for research and operations by more than 160kW. Image credit: CSA/Joshua Kutryk",
+   "published_at": "2026-12-03T15:40:36Z",
+   "updated_at": "2026-12-03T15:50:44.012993Z",
+   "featured": false,
+   "launches": [],
+   "events": []
+  },
+  {
+   "id": 41038,
+   "title": "European Crew Launch Capability Could Require Second Ariane 6 Launch Pad",
+   "authors": [
+    {
+     "name": "European Spaceflight",
+     "socials": null
+    }
+   ],
+   "url": "https://europeanspaceflight.com/european-crew-launch-capability-could-require-second-ariane-6-launch-pad/",
+   "image_url": null,
+   "news_site": "European Spaceflight",
+   "summary": "The development of a European crew transportation capability could require the construction of a second Ariane 6 launch pad if the rocket is selected in 2031 to carry the continent’s astronauts into orbit. The European Space Agency (ESA) has provisionally estimated that developing the capability could cost €9 billion. The proposed crew transportation capability will […]\nThe post European Crew Launch Capability Could Require Second Ariane 6 Launch Pad appeared first on European Spaceflight.",
+   "published_at": "2026-12-03T14:01:21Z",
+   "updated_at": "2026-12-03T14:10:17.964244Z",
+   "featured": false,
+   "launches": [],
+   "events": []
+  },
+  {
+   "id": 41037,
+   "title": "Curiosity Blog, Sols 5084–5090: A Thanksgiving Plan Overflowing With Great Science",
+   "authors": [
+    {
+     "name": "NASA",
+     "socials": null
+    }
+   ],
+   "url": "https://science.nasa.gov/blog/curiosity-blog-sols-5084-5090-a-thanksgiving-plan-overflowing-with-great-science/",
+   "image_url": null,
+   "news_site": "NASA",
+   "summary": "Written by Catherine O’Connell-Cooper, Research Scientist, APXS Strategic Planner and Payload Uplink/Downlink Lead, University New Brunswick, NB, Canada Earth planning date: Monday, Nov. 23, 2026 This Thursday, our American colleagues will celebrate Thanksgiving, a chance to stop, relax with friends and family, and to give thanks for the year so far. The MSL team certainly […]",
+   "published_at": "2026-12-03T07:56:43Z",
+   "updated_at": "2026-12-03T08:40:10.824934Z",
+   "featured": false,
+   "launches": [],
+   "events": []
+  },
+  {
+   "id": 41036,
+   "title": "Curiosity Blog, Sols 5077-5083: Investigating the Layers",
+   "authors": [
+    {
+     "name": "NASA",
+     "socials": null
+    }
+   ],
+   "url": "https://science.nasa.gov/blog/curiosity-blog-sols-5077-5083-investigating-the-layers/",
+   "image_url": null,
+   "news_site": "NASA",
+   "summary": "Written by Amelie Roberts, Research Scientist at Johns Hopkins University  Earth planning date: Friday, Nov. 19, 2026 This week, Curiosity dedicated a large portion of its dedicated science time to image these beautifully striped buttes towering hundreds of meters above the rover. Our observations included a 360-degree Mastcam panorama providing broader context of the buttes […]",
+   "published_at": "2026-12-03T07:12:31Z",
+   "updated_at": "2026-12-03T07:40:11.004159Z",
+   "featured": false,
+   "launches": [],
+   "events": []
+  }
+ ]
+}
