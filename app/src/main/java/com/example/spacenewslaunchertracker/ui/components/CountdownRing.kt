@@ -4,7 +4,11 @@ package com.example.spacenewslaunchertracker.ui.components
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -26,11 +30,13 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.spacenewslaunchertracker.ui.theme.LocalSpaceAccents
+import com.example.spacenewslaunchertracker.ui.theme.SpaceNewsLauncherTrackerTheme
 
 /*
  * A circular launch clock: progress ring, tick marks, and the countdown rendered *inside*
@@ -203,3 +209,39 @@ fun Countdown.toPlainString(): String = when {
 }
 
 private fun Countdown.sign(): String = if (hasLiftedOff) "T+" else "T-"
+
+@Preview(name = "Countdown ring states", showBackground = true, backgroundColor = 0xFF05070D)
+@Composable
+private fun CountdownRingPreview() {
+    SpaceNewsLauncherTrackerTheme(ambientMotion = false) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                CountdownRing(
+                    progress = 0.35f,
+                    countdown = Countdown(false, false, days = 2, hours = 7, minutes = 41, seconds = 9),
+                    caption = "SpaceX",
+                )
+                CountdownRing(
+                    progress = 0.92f,
+                    countdown = Countdown(false, false, days = 0, hours = 0, minutes = 4, seconds = 27),
+                    caption = "Rocket Lab",
+                )
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                CountdownRing(
+                    progress = 1f,
+                    countdown = Countdown(false, true, days = 0, hours = 0, minutes = 12, seconds = 3),
+                    caption = "ULA",
+                )
+                CountdownRing(
+                    progress = 0f,
+                    countdown = Countdown.ToBeAnnounced,
+                    caption = "TBD",
+                )
+            }
+        }
+    }
+}
