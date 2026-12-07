@@ -30,8 +30,18 @@ jobs:
       # No AWS/Bedrock credentials are provided here on purpose: they are baked into
       # BuildConfig, so any APK built with them would leak them to artifact downloaders.
       # CI builds therefore ship with empty credentials.
-      - name: Unit tests and debug APK
-        run: ./gradlew --no-daemon testDebugUnitTest assembleDebug
+      # verifyRoborazziDebug runs every unit test, and compares the app screenshots in
+      # app/src/test/screenshots against fresh renders on recorded data.
+      - name: Unit tests, screenshot verification and debug APK
+        run: ./gradlew --no-daemon verifyRoborazziDebug assembleDebug
+
+      - name: Upload screenshot differences
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: screenshot-diffs
+          path: app/build/outputs/roborazzi
+          if-no-files-found: ignore
 
       - uses: actions/upload-artifact@v7
         with:

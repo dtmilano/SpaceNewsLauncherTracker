@@ -108,3 +108,26 @@ bedrock.sessionToken=...        # temporary credentials only
 Without that file the build falls back to the `AWS_REGION`, `BEDROCK_MODEL_ID`,
 `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` and `AWS_SESSION_TOKEN` environment variables. Because the values
 are compiled into the APK, don't share an APK built with real credentials.
+
+### Recorded data and screenshot tests
+
+Debug builds can run entirely on recorded API responses (`app/src/debug/assets/fixtures`)
+with the clock frozen at the moment they were recorded, so the app looks the same on every
+run. None of this is in release builds.
+
+```bash
+# The app on recorded data, on a device or emulator:
+adb shell am start -n com.example.spacenewslaunchertracker/.MainActivity --ez fixtures true
+# …or failing in a known way: rate-limited, offline, server-error, bad-data
+adb shell am start -n com.example.spacenewslaunchertracker/.MainActivity \
+    --ez fixtures true --es fixtureScenario rate-limited
+```
+
+The same mode drives the screenshot tests (`AppScreenshotTest`), which render the app with
+Robolectric and compare it against the reference images in `app/src/test/screenshots` — no
+emulator needed:
+
+```bash
+./gradlew verifyRoborazziDebug   # compare against the references (CI runs this)
+./gradlew recordRoborazziDebug   # rewrite the references after an intended UI change
+```

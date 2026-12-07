@@ -4,6 +4,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.roborazzi)
 }
 
 // Bedrock configuration is supplied per-developer and never committed. `local.properties`
@@ -64,6 +65,10 @@ android {
         compose = true
         buildConfig = true
     }
+    testOptions {
+        // Robolectric screenshot tests read the debug fixtures and render real resources.
+        unitTests.isIncludeAndroidResources = true
+    }
     packaging {
         resources {
             excludes += setOf(
@@ -94,10 +99,23 @@ dependencies {
     implementation(libs.coil.network.okhttp)
     implementation(libs.aws.bedrockruntime)
     testImplementation(libs.junit)
+    testImplementation(platform(libs.androidx.compose.bom))
+    testImplementation(libs.androidx.compose.ui.test.junit4)
+    testImplementation(libs.androidx.junit)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.roborazzi)
+    testImplementation(libs.roborazzi.compose)
+    testImplementation(libs.roborazzi.junit.rule)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
+}
+
+roborazzi {
+    // Reference screenshots live with the tests; `./gradlew recordRoborazziDebug` rewrites
+    // them, `verifyRoborazziDebug` fails on any difference.
+    outputDir.set(file("src/test/screenshots"))
 }

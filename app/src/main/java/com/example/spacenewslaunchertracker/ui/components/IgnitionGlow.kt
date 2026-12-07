@@ -14,12 +14,15 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.ContentDrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.node.CompositionLocalConsumerModifierNode
 import androidx.compose.ui.node.DrawModifierNode
+import androidx.compose.ui.node.currentValueOf
 import androidx.compose.ui.node.ModifierNodeElement
 import androidx.compose.ui.node.invalidateDraw
 import androidx.compose.ui.platform.InspectorInfo
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.example.spacenewslaunchertracker.ui.theme.LocalAmbientMotion
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
@@ -90,7 +93,7 @@ private class IgnitionGlowNode(
     var color: Color,
     var active: Boolean,
     var cornerRadius: Dp,
-) : Modifier.Node(), DrawModifierNode {
+) : Modifier.Node(), DrawModifierNode, CompositionLocalConsumerModifierNode {
 
     private val pulse = Animatable(0f)
     private var pulseJob: Job? = null
@@ -107,7 +110,9 @@ private class IgnitionGlowNode(
     fun restartPulse() {
         pulseJob?.cancel()
         pulseJob = null
-        if (!active) {
+        // At rest when switched off, and when the user (or a screenshot test) has turned
+        // decorative motion off.
+        if (!active || !currentValueOf(LocalAmbientMotion)) {
             // Settle back to rest. `snapTo` is a suspend call, so it needs a scope too.
             pulseJob = coroutineScope.launch { pulse.snapTo(0f) }
             return

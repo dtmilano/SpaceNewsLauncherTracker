@@ -3,6 +3,7 @@ package com.example.spacenewslaunchertracker.ui
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.spacenewslaunchertracker.AppEnvironment
 import com.example.spacenewslaunchertracker.bedrock.BedrockExplainer
 import com.example.spacenewslaunchertracker.bedrock.ExplainResult
 import com.example.spacenewslaunchertracker.data.AppError
@@ -41,8 +42,16 @@ sealed interface ExplanationState {
 
 class AppViewModel(application: Application) : AndroidViewModel(application) {
 
-    private val repository = SpaceRepository(application.cacheDir)
-    private val historyRepository = HistoryRepository(application.cacheDir)
+    private val repository = SpaceRepository(
+        application.cacheDir,
+        AppEnvironment.httpInterceptors,
+        AppEnvironment.clock,
+    )
+    private val historyRepository = HistoryRepository(
+        application.cacheDir,
+        AppEnvironment.httpInterceptors,
+        AppEnvironment.clock,
+    )
     private val settingsStore = SettingsStore(application)
     private val explainer = BedrockExplainer()
 
