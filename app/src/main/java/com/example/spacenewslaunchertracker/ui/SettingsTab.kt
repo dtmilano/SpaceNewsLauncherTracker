@@ -92,8 +92,9 @@ fun SettingsTab(
         SettingsCard("Cached data") {
             Text(
                 "Responses are cached for 15 minutes so the app stays inside Launch Library " +
-                    "2's ~15 anonymous requests per hour. Refreshing clears both caches and " +
-                    "re-fetches immediately.",
+                    "2's ~15 anonymous requests per hour, and the launch history for a day. " +
+                    "Refreshing re-fetches the feeds immediately and checks whether the history " +
+                    "has changed.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -106,8 +107,9 @@ fun SettingsTab(
         SettingsCard("Data sources") {
             Text(
                 "Upcoming launches — Launch Library 2 (The Space Devs)\n" +
-                    "Space news — Spaceflight News API v4\n\n" +
-                    "Both are free and need no API key.",
+                    "Space news — Spaceflight News API v4\n" +
+                    "Launch history — GCAT, Jonathan McDowell (planet4589.org)\n\n" +
+                    "All are free and need no API key.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

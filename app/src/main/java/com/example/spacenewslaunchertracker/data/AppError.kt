@@ -103,7 +103,7 @@ data class AppError(
                 canRetry = true,
             )
 
-            is SerializationException -> AppError(
+            is SerializationException, is MalformedDataException -> AppError(
                 kind = ErrorKind.BadData,
                 source = source,
                 summary = "$source sent data this app couldn't read.",

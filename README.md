@@ -21,6 +21,10 @@ rocket launches and collects the latest spaceflight news, under an animated deep
   at most one model call.
 - **Space news** — recent headlines with source, date and summary; tap through to the full
   article.
+- **Launch history** — every orbital launch since Sputnik as a cumulative timeline, with the
+  milestones of spaceflight marked on it. Drag across the chart (or use the slider) to see the
+  total up to any date, pinch to zoom or jump to an era, and stack the curve by launching
+  country.
 - **Settings** — how many launches and articles to show, a live-countdown toggle, a cache
   refresh, and the Bedrock credentials.
 - **Built to fail gracefully** — errors explain what happened, why, and what to do, with
@@ -33,10 +37,33 @@ Compose techniques built on the same models and palette.
 
 - **Upcoming launches** — [Launch Library 2](https://thespacedevs.com/llapi) (The Space Devs)
 - **Space news** — [Spaceflight News API v4](https://spaceflightnewsapi.net)
+- **Launch history** — [GCAT](https://planet4589.org/space/gcat/), Jonathan McDowell's General
+  Catalog of Artificial Space Objects (`derived/launchlog.tsv`)
 
-Both are free and need no API key. Responses are cached for 15 minutes so the app stays
+All are free and need no API key. Responses are cached for 15 minutes so the app stays
 inside Launch Library 2's ~15 anonymous requests per hour; *Refresh now* in Settings clears
 both caches and re-fetches immediately.
+
+The history comes from GCAT rather than Launch Library 2 because LL2 pages its archive 100
+launches at a time — about 75 requests for the whole history, five hours of its anonymous
+allowance — while GCAT publishes the complete orbital launch log as a single file, updated
+daily. It is about 5 MB, so it is downloaded only when the History tab is first opened, kept
+for a day, and then revalidated with its ETag, so an unchanged file is not downloaded again.
+
+### History tab
+
+<p align="center">
+  <img src="docs/screenshots/history/01-all-time.png" alt="All orbital launches to date" width="200">
+  &nbsp;
+  <img src="docs/screenshots/history/04-space-race-scrub-1961.png" alt="Zoomed to the Space Race, scrubbed to 1961" width="200">
+  &nbsp;
+  <img src="docs/screenshots/history/06-all-time-by-country.png" alt="Stacked by launching country" width="200">
+  &nbsp;
+  <img src="docs/screenshots/history/08-countries.png" alt="Launches per country" width="200">
+</p>
+
+A short screen recording is in
+[`docs/screenshots/history/history-demo.mp4`](docs/screenshots/history/history-demo.mp4).
 
 ## Building
 

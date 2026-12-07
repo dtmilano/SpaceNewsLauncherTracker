@@ -42,3 +42,9 @@ val StarlightMuted = Color(0xFFA7B0D0)
 val AuroraGreen = Color(0xFF7CF5C4)
 val SolarFlare = Color(0xFFFF6E6E)
 val DeepSpaceMagenta = Color(0xFFFF8AD8)
+
+/**
+ * The yellow of the ✨ on the launch cards' "Explain in plain English" button, sampled from
+ * the emoji. Marks the milestones of spaceflight on the History tab.
+ */
+val SparkleYellow = Color(0xFFFFD60A)
