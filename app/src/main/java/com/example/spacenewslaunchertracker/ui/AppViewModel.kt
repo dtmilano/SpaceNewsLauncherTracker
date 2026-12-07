@@ -8,6 +8,8 @@ import com.example.spacenewslaunchertracker.bedrock.ExplainResult
 import com.example.spacenewslaunchertracker.data.AppError
 import com.example.spacenewslaunchertracker.data.BedrockSettings
 import com.example.spacenewslaunchertracker.data.DisplaySettings
+import com.example.spacenewslaunchertracker.data.HistoryRepository
+import com.example.spacenewslaunchertracker.data.HistoryState
 import com.example.spacenewslaunchertracker.data.LoadFailure
 import com.example.spacenewslaunchertracker.data.NewsArticle
 import com.example.spacenewslaunchertracker.data.SettingsStore
@@ -40,6 +42,7 @@ sealed interface ExplanationState {
 class AppViewModel(application: Application) : AndroidViewModel(application) {
 
     private val repository = SpaceRepository(application.cacheDir)
+    private val historyRepository = HistoryRepository(application.cacheDir)
     private val settingsStore = SettingsStore(application)
     private val explainer = BedrockExplainer()
 
@@ -54,6 +57,10 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
 
     private val _news = MutableStateFlow(SectionState<NewsArticle>())
     val news: StateFlow<SectionState<NewsArticle>> = _news.asStateFlow()
+
+    /** Every orbital launch since 1957. Loaded the first time the History tab is opened. */
+    private val _history = MutableStateFlow(HistoryState())
+    val history: StateFlow<HistoryState> = _history.asStateFlow()
 
     /**
      * Plain-English summaries keyed by launch id. Successful entries are never evicted, so a
@@ -95,6 +102,28 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    /**
+     * Loads the launch history once. The download is 5 MB, so it waits for the History tab
+     * rather than happening at startup; later calls are no-ops unless the last attempt failed.
+     */
+    fun ensureHistory() {
+        val current = _history.value
+        if (current.history != null || current.isLoading) return
+        loadHistory()
+    }
+
+    /** Also the History tab's retry. */
+    fun loadHistory(revalidate: Boolean = false) {
+        _history.update { it.copy(isLoading = true) }
+        viewModelScope.launch {
+            runCatching { historyRepository.history(revalidate) }
+                .onSuccess { result -> _history.value = HistoryState(history = result) }
+                .onFailure { cause ->
+                    _history.update { it.copy(isLoading = false, error = cause.toAppError()) }
+                }
+        }
+    }
+
     fun setLaunchCount(count: Int) {
         updateDisplay { it.copy(launchCount = count) }
         // Served from the cached batch; a slider change never sends a request.
@@ -118,6 +147,11 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
         repository.clearCaches()
         loadLaunches()
         loadNews()
+        // The history is revalidated rather than dropped: its ETag turns an unchanged 5 MB
+        // file into a 304, so "refresh" never re-downloads it for nothing.
+        if (_history.value.history != null || _history.value.error != null) {
+            loadHistory(revalidate = true)
+        }
     }
 
     fun explain(launch: UpcomingLaunch) {

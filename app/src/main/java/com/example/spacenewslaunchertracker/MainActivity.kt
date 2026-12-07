@@ -42,6 +42,7 @@ import com.example.spacenewslaunchertracker.ui.LaunchesTab
 import com.example.spacenewslaunchertracker.ui.NewsTab
 import com.example.spacenewslaunchertracker.ui.SettingsTab
 import com.example.spacenewslaunchertracker.ui.components.starfield
+import com.example.spacenewslaunchertracker.ui.history.HistoryTab
 import com.example.spacenewslaunchertracker.ui.theme.SpaceNewsLauncherTrackerTheme
 import kotlinx.coroutines.delay
 import java.time.Instant
@@ -135,6 +136,7 @@ class MainActivity : ComponentActivity() {
 private enum class Tab(val label: String, val icon: Int) {
     LAUNCHES("Launches", R.drawable.ic_rocket),
     NEWS("News", R.drawable.ic_news),
+    HISTORY("History", R.drawable.ic_history),
     SETTINGS("Settings", R.drawable.ic_settings),
 }
 
@@ -147,6 +149,7 @@ private fun SpaceTrackerApp(viewModel: AppViewModel = viewModel()) {
     val launches by viewModel.launches.collectAsState()
     val news by viewModel.news.collectAsState()
     val explanations by viewModel.explanations.collectAsState()
+    val history by viewModel.history.collectAsState()
 
     // The only clock in the app. When "Live countdown" is off it is sampled once per
     // composition instead of every second; either way it reads from the device clock and
@@ -204,6 +207,12 @@ private fun SpaceTrackerApp(viewModel: AppViewModel = viewModel()) {
 
                 Tab.NEWS -> NewsTab(state = news, onRetry = viewModel::loadNews)
 
+                Tab.HISTORY -> HistoryTab(
+                    state = history,
+                    onFirstShown = viewModel::ensureHistory,
+                    onRetry = { viewModel.loadHistory() },
+                )
+
                 Tab.SETTINGS -> SettingsTab(
                     display = display,
                     bedrock = bedrock,
@@ -237,6 +246,7 @@ private fun AppHeader(tab: Tab) {
                 text = when (tab) {
                     Tab.LAUNCHES -> "Upcoming Launches"
                     Tab.NEWS -> "Space News"
+                    Tab.HISTORY -> "Launch History"
                     Tab.SETTINGS -> "Settings"
                 },
                 style = MaterialTheme.typography.headlineSmall,
