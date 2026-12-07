@@ -65,6 +65,27 @@ for a day, and then revalidated with its ETag, so an unchanged file is not downl
 A short screen recording is in
 [`docs/screenshots/history/history-demo.mp4`](docs/screenshots/history/history-demo.mp4).
 
+## Installing a prebuilt APK
+
+Every push to `main` and every pull request is built by GitHub Actions, which publishes a
+debug APK. To install one without building it yourself:
+
+1. Open the repository's **Actions** tab and choose the **Build APK** workflow.
+2. Open the latest successful run on `main` (green check).
+3. Under **Artifacts**, download **app-debug**. You need to be signed in to GitHub, and
+   artifacts are kept for 90 days by default.
+4. Unzip it to get `app-debug.apk`.
+5. Install it on a device running Android 13 or later:
+   - with USB debugging on: `adb install app-debug.apk`, or
+   - copy it to the device and open it, allowing installs from that app when asked.
+
+Each CI run signs with its own debug key, so Android refuses to install one CI build over
+another, or over a build from your own machine. Uninstall the existing app first
+(`adb uninstall com.example.spacenewslaunchertracker`); this clears its settings.
+
+CI builds contain no AWS credentials, so *Explain in plain English* needs them entered in
+Settings.
+
 ## Building
 
 Requires Android 13 (API 33) or later.
