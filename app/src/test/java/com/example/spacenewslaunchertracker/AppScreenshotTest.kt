@@ -10,7 +10,10 @@ import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.dropbox.differ.SimpleImageComparator
+import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.RobolectricDeviceQualifiers
+import com.github.takahirom.roborazzi.RoborazziOptions
 import com.github.takahirom.roborazzi.captureRoboImage
 import org.junit.After
 import org.junit.Before
@@ -34,7 +37,7 @@ import java.util.TimeZone
  *   ./gradlew recordRoborazziDebug   # write new references after an intended UI change
  *   ./gradlew verifyRoborazziDebug   # fail on any difference (CI)
  */
-@OptIn(ExperimentalTestApi::class)
+@OptIn(ExperimentalTestApi::class, ExperimentalRoborazziApi::class)
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "en-rUS-" + RobolectricDeviceQualifiers.Pixel7)
@@ -68,7 +71,24 @@ class AppScreenshotTest {
     private fun waitFor(text: String, substring: Boolean = false) =
         compose.waitUntilAtLeastOneExists(hasText(text, substring = substring), timeoutMillis = 15_000)
 
-    private fun capture(name: String) = compose.onRoot().captureRoboImage("src/test/screenshots/$name.png")
+    private fun capture(name: String) =
+        compose.onRoot().captureRoboImage("src/test/screenshots/$name.png", roborazziOptions = Tolerance)
+
+    private companion object {
+        /**
+         * The starfield shader's floating-point maths rounds slightly differently on x86 Linux
+         * (CI) than on Apple silicon, leaving faint specks in the background: ~0.1% of pixels,
+         * nearly all within a few colour levels. So: per-pixel differences under ~4% are not
+         * differences, and up to 0.01% of pixels (~260) may differ beyond that. A real change —
+         * even one word of text — touches far more pixels than that, and still fails.
+         */
+        val Tolerance = RoborazziOptions(
+            compareOptions = RoborazziOptions.CompareOptions(
+                changeThreshold = 0.0001f,
+                imageComparator = SimpleImageComparator(maxDistance = 0.04f),
+            ),
+        )
+    }
 
     @Test
     fun launches() {
