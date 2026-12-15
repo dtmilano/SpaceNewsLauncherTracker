@@ -40,7 +40,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -103,7 +106,9 @@ fun LaunchesTab(
             }
 
             LazyColumn(
-                modifier = modifier.fillMaxSize(),
+                // Only on this branch: the tag means "the list is drawn", so waiting on it
+                // cannot land on the spinner or the error pane.
+                modifier = modifier.fillMaxSize().testTag(TestTags.TAB_LAUNCHES),
                 contentPadding = PaddingValues(16.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
@@ -173,11 +178,13 @@ private fun NextLaunchHero(launch: UpcomingLaunch, now: () -> Instant) {
     val phase by remember(launch, now) { derivedStateOf { phaseOf(launch, now()) } }
 
     GlassCard(
-        modifier = Modifier.ignitionGlow(
-            color = accents.clockLive,
-            active = launch.statusIsGo && phase != LaunchPhase.LiftedOff,
-            cornerRadius = 20.dp,
-        ),
+        modifier = Modifier
+            .ignitionGlow(
+                color = accents.clockLive,
+                active = launch.statusIsGo && phase != LaunchPhase.LiftedOff,
+                cornerRadius = 20.dp,
+            )
+            .testTag(TestTags.LAUNCH_HERO),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             HeroRing(launch, now)
@@ -219,6 +226,10 @@ private fun HeroRing(launch: UpcomingLaunch, now: () -> Instant) {
     CountdownRing(
         progress = progress,
         countdown = launch.countdownAt(instant),
+        // The digits are drawn on a Canvas, so they are in no `text` attribute anywhere --
+        // only in the ring's own contentDescription. Without a tag the ring is addressable
+        // solely by that sentence, which changes every second.
+        modifier = Modifier.testTag(TestTags.LAUNCH_HERO_RING),
         diameter = 128.dp,
         caption = launch.rocket,
     )
@@ -241,6 +252,7 @@ private fun LaunchCard(
     Card(
         modifier = Modifier
             .fillMaxWidth()
+            .testTag(TestTags.LAUNCH_CARD)
             // A launch in its final 24 hours pulses. The glow animates in a Modifier.Node,
             // so the pulse never recomposes the card. Applied only when wanted: an
             // inactive ignitionGlow still draws a resting halo, which is right for the
@@ -424,7 +436,11 @@ private fun MapsLink(latitude: Double, longitude: Double, label: String) {
             .minimumInteractiveComponentSize()
             .clip(RoundedCornerShape(8.dp))
             .clickable(role = Role.Button) { openInMaps(context, latitude, longitude, label) }
-            .padding(vertical = 4.dp, horizontal = 2.dp),
+            .padding(vertical = 4.dp, horizontal = 2.dp)
+            .testTag(TestTags.LAUNCH_MAPS_LINK)
+            // Names the destination. "Open in Google Maps" is enough on screen, where the
+            // pad is in the row above, but a screen reader arriving here has lost that.
+            .semantics { contentDescription = "Open $label in Google Maps" },
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
@@ -457,7 +473,22 @@ private fun ExplainSection(
         if (explanation == null) {
             // Full width: it is the card's one primary action, and the width leaves room to
             // say where the explanation comes from.
-            FilledTonalButton(onClick = onExplain, modifier = Modifier.fillMaxWidth()) {
+            FilledTonalButton(
+                onClick = onExplain,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag(TestTags.LAUNCH_EXPLAIN_BUTTON)
+                    // Says which mission, and drops the ✨ -- a screen reader would read
+                    // the glyph's name aloud ahead of the words that matter. The on-screen
+                    // label is ellipsized anyway, so the two were never going to match.
+                    .semantics {
+                        // The same title the card shows. `launch.name` is the full Launch
+                        // Library string ("Falcon 9 Block 5 | OneWeb 21"), which reads as a
+                        // different mission from the one on screen.
+                        val mission = launch.missionName ?: launch.name
+                        contentDescription = "Explain $mission in plain English with AI"
+                    },
+            ) {
                 Text(
                     "✨  Explain in plain English with AI",
                     maxLines = 1,
