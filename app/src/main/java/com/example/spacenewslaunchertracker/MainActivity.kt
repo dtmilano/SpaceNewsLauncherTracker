@@ -29,8 +29,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.semantics
+// Compose 2026.02 moved this out of ui.platform into ui.semantics.
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.core.animation.doOnEnd
@@ -42,6 +47,7 @@ import com.example.spacenewslaunchertracker.ui.AppViewModel
 import com.example.spacenewslaunchertracker.ui.LaunchesTab
 import com.example.spacenewslaunchertracker.ui.NewsTab
 import com.example.spacenewslaunchertracker.ui.SettingsTab
+import com.example.spacenewslaunchertracker.ui.TestTags
 import com.example.spacenewslaunchertracker.ui.components.starfield
 import com.example.spacenewslaunchertracker.ui.history.HistoryTab
 import com.example.spacenewslaunchertracker.ui.theme.SpaceNewsLauncherTrackerTheme
@@ -146,6 +152,7 @@ private enum class Tab(val label: String, val icon: Int) {
     SETTINGS("Settings", R.drawable.ic_settings),
 }
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 private fun SpaceTrackerApp(viewModel: AppViewModel = viewModel()) {
     var tab by rememberSaveable { mutableStateOf(Tab.LAUNCHES) }
@@ -174,6 +181,12 @@ private fun SpaceTrackerApp(viewModel: AppViewModel = viewModel()) {
     }
 
     Scaffold(
+        // Publishes every `testTag` in the app as `resource-id` in the accessibility tree,
+        // which is the only way an out-of-process driver -- UiAutomator, CulebraTester2,
+        // Appium -- can address a node by id. A Compose UI is one View, so without this
+        // their only handles are visible text and screen coordinates. Costs nothing at
+        // runtime: it sets one semantics property on the root.
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
         containerColor = MaterialTheme.colorScheme.background,
         bottomBar = {
             NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainer) {
@@ -185,6 +198,12 @@ private fun SpaceTrackerApp(viewModel: AppViewModel = viewModel()) {
                             Icon(painterResource(entry.icon), contentDescription = entry.label)
                         },
                         label = { Text(entry.label) },
+                        // The tag goes on the item, which is the clickable node. Its label
+                        // is a child, so in a dump the clickable parent has no text of its
+                        // own and nothing else distinguishes the four of them.
+                        modifier = Modifier.testTag(
+                            TestTags.NAV_PREFIX + entry.name.lowercase(),
+                        ),
                     )
                 }
             }
@@ -258,6 +277,7 @@ private fun AppHeader(tab: Tab) {
                 },
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold,
+                modifier = Modifier.testTag(TestTags.HEADER_TITLE),
             )
         }
     }

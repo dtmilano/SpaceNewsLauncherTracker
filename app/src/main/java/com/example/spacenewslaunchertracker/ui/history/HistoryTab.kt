@@ -68,6 +68,7 @@ import com.example.spacenewslaunchertracker.data.SpaceflightMilestones
 import com.example.spacenewslaunchertracker.ui.ErrorPanel
 import com.example.spacenewslaunchertracker.ui.GlassCard
 import com.example.spacenewslaunchertracker.ui.LoadingPane
+import com.example.spacenewslaunchertracker.ui.TestTags
 import com.example.spacenewslaunchertracker.ui.theme.AuroraGreen
 import com.example.spacenewslaunchertracker.ui.theme.DeepSpaceMagenta
 import com.example.spacenewslaunchertracker.ui.theme.IgnitionAmber
@@ -113,7 +114,9 @@ fun HistoryTab(
 
         history == null -> LoadingPane("Downloading every orbital launch since 1957…", modifier)
 
-        else -> HistoryContent(history, state, onRetry, modifier)
+        // Only on this branch: the tag means the 5 MB log has finished parsing and the
+        // chart is drawn, which the "Launch History" header does not.
+        else -> HistoryContent(history, state, onRetry, modifier.testTag(TestTags.TAB_HISTORY))
     }
 }
 
@@ -247,6 +250,7 @@ private fun HistoryContent(
                         } else {
                             null
                         },
+                        modifier = Modifier.testTag(TestTags.era(era.label)),
                     )
                 }
             }
@@ -336,7 +340,9 @@ private fun ToggleRow(
                 selected = index == selected,
                 onClick = { onSelect(index) },
                 shape = SegmentedButtonDefaults.itemShape(index, options.size),
-                modifier = Modifier.weight(1f),
+                // Tag derived from the label, so an external driver can select a segment
+                // by id rather than by the word printed on it.
+                modifier = Modifier.weight(1f).testTag(TestTags.toggle(label)),
                 // The checkmark is drawn inside the label instead, so it centres with the text.
                 icon = {},
             ) {
@@ -522,6 +528,7 @@ private fun ChartCard(
                 colors = SliderDefaults.colors(thumbColor = PlasmaCyan, activeTrackColor = PlasmaCyan),
                 modifier = Modifier
                     .padding(horizontal = 8.dp)
+                    .testTag(TestTags.HISTORY_DATE_SLIDER)
                     .semantics {
                         contentDescription = "Date"
                         stateDescription = ReadoutDate.format(LocalDate.ofEpochDay(selectedDay.toLong()))

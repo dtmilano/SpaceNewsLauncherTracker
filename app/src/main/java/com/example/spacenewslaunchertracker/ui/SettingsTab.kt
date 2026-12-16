@@ -28,6 +28,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -52,6 +56,7 @@ fun SettingsTab(
     Column(
         modifier = modifier
             .fillMaxSize()
+            .testTag(TestTags.TAB_SETTINGS)
             .verticalScroll(rememberScrollState())
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -61,12 +66,14 @@ fun SettingsTab(
                 label = "Upcoming launches",
                 value = display.launchCount,
                 onValueChange = onLaunchCountChange,
+                testTag = TestTags.SETTINGS_LAUNCH_COUNT,
             )
             Spacer(Modifier.height(12.dp))
             CountSlider(
                 label = "News articles",
                 value = display.newsCount,
                 onValueChange = onNewsCountChange,
+                testTag = TestTags.SETTINGS_NEWS_COUNT,
             )
         }
 
@@ -85,7 +92,16 @@ fun SettingsTab(
                     )
                 }
                 Spacer(Modifier.height(0.dp))
-                Switch(checked = display.liveCountdown, onCheckedChange = onLiveCountdownChange)
+                // The only node in the app UiAutomator flagged NAF (not accessibility
+                // friendly), and rightly: its label is a sibling Column, so the switch
+                // itself announced nothing but its on/off state.
+                Switch(
+                    checked = display.liveCountdown,
+                    onCheckedChange = onLiveCountdownChange,
+                    modifier = Modifier
+                        .testTag(TestTags.SETTINGS_LIVE_COUNTDOWN)
+                        .semantics { contentDescription = "Tick the launch clocks" },
+                )
             }
         }
 
@@ -99,7 +115,14 @@ fun SettingsTab(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(Modifier.height(12.dp))
-            Button(onClick = onRefreshNow) { Text("↻  Refresh now") }
+            // The ↻ is decoration; without an explicit description a screen reader reads
+            // the glyph's Unicode name before the words that matter.
+            Button(
+                onClick = onRefreshNow,
+                modifier = Modifier
+                    .testTag(TestTags.SETTINGS_REFRESH_NOW)
+                    .semantics { contentDescription = "Refresh now" },
+            ) { Text("↻  Refresh now") }
         }
 
         BedrockCard(bedrock, onBedrockChange)
@@ -213,7 +236,12 @@ private fun SettingsCard(title: String, content: @Composable () -> Unit) {
 }
 
 @Composable
-private fun CountSlider(label: String, value: Int, onValueChange: (Int) -> Unit) {
+private fun CountSlider(
+    label: String,
+    value: Int,
+    onValueChange: (Int) -> Unit,
+    testTag: String,
+) {
     Column {
         Row(Modifier.fillMaxWidth()) {
             Text(label, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
@@ -229,6 +257,16 @@ private fun CountSlider(label: String, value: Int, onValueChange: (Int) -> Unit)
             value = value.toFloat(),
             onValueChange = { onValueChange(it.roundToInt()) },
             valueRange = DisplaySettings.MIN_ITEMS.toFloat()..DisplaySettings.MAX_ITEMS.toFloat(),
+            // The label above is a sibling, not a child, so a screen reader reaching the
+            // slider announces "seek control" and nothing else. stateDescription replaces
+            // the percentage Android would otherwise read out -- "7 of 30" beats "23%"
+            // when the thing being chosen is a count.
+            modifier = Modifier
+                .testTag(testTag)
+                .semantics {
+                    contentDescription = label
+                    stateDescription = "$value of ${DisplaySettings.MAX_ITEMS}"
+                },
         )
     }
 }

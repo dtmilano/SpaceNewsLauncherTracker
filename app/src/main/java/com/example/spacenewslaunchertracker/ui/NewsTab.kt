@@ -24,6 +24,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -50,7 +51,8 @@ fun NewsTab(
         state.isEmptyResult -> EmptyPane("No articles were returned.", modifier)
 
         else -> LazyColumn(
-            modifier = modifier.fillMaxSize(),
+            // Only on this branch: the tag means the articles are drawn.
+            modifier = modifier.fillMaxSize().testTag(TestTags.TAB_NEWS),
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
