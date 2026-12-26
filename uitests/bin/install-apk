@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Build the debug APK from this checkout and install it on the device (ANDROID_SERIAL).
+set -euo pipefail
+
+readonly PKG=com.example.spacenewslaunchertracker
+readonly ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+readonly APK="$ROOT/app/build/outputs/apk/debug/app-debug.apk"
+export JAVA_HOME="${JAVA_HOME:-/Applications/Android Studio.app/Contents/jbr/Contents/Home}"
+
+(cd "$ROOT" && ./gradlew -q assembleDebug)
+if ! out="$(adb install -r "$APK" 2>&1)"; then
+    printf '%s\n' "$out" >&2
+    if [[ "$out" == *INSTALL_FAILED_UPDATE_INCOMPATIBLE* ]]; then
+        printf '\nThe installed %s is signed with another key (a CI-built APK, or another\n' "$PKG" >&2
+        printf 'machine'"'"'s debug key). Uninstalling it deletes its data on the device:\n' >&2
+        printf '    adb uninstall %s && mise run install\n' "$PKG" >&2
+    fi
+    exit 1
+fi
+printf 'installed %s\n' "$APK"
