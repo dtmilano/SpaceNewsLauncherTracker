@@ -24,6 +24,14 @@ export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
 ./gradlew recordRoborazziDebug               # rewrite reference screenshots after an intended UI change
 ```
 
+On-device UI tests (AndroidViewClient + CulebraTester2, against a running emulator) live in
+`uitests/` with their own mise-managed venv and runner; CI does not run them. See
+`uitests/README.md`:
+
+```bash
+cd uitests && mise run test        # or test:functional, test:screenshots, record, install
+```
+
 There is no project lint configuration; AGP's default `./gradlew lintDebug` works but CI does not run it. CI (`.github/workflows/build.yml`) runs
 `verifyRoborazziDebug assembleDebug` on pushes to `main` and on PRs, uploads the debug APK
 as `app-debug`, and uploads `screenshot-diffs` only when a screenshot differs.

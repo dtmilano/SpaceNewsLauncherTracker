@@ -131,3 +131,28 @@ emulator needed:
 ./gradlew verifyRoborazziDebug   # compare against the references (CI runs this)
 ./gradlew recordRoborazziDebug   # rewrite the references after an intended UI change
 ```
+
+### On-device UI tests
+
+`uitests/` drives the installed debug app from outside its process with
+[AndroidViewClient](https://github.com/dtmilano/AndroidViewClient) and
+[CulebraTester2](https://github.com/dtmilano/CulebraTester2-public): navigation, each
+tab's content, settings, the failure scenarios, accessibility, rotation, and
+whole-screen screenshots compared with reference (golden) screenshots in
+`uitests/reference-screenshots/`. Every test starts a fresh activity
+in the same recorded-data mode. They need a running emulator or device with the debug app
+and both CulebraTester2 APKs installed, plus [mise](https://mise.jdx.dev), which provides
+Python and the packages. CI does not run them.
+
+```bash
+cd uitests
+mise run test                    # everything (sets up .venv and starts CulebraTester2 if needed)
+mise run test:functional         # behaviour only
+mise run test:screenshots        # screenshot comparisons only
+mise run record                  # rewrite the device's reference screenshots after a UI change
+mise run test -- -k history      # any pytest arguments after --
+```
+
+A screenshot mismatch writes `uitests/reports/<device>/<name>.diff.png` with the
+differences boxed. See [uitests/README.md](uitests/README.md) for what is covered and
+how screenshots tolerate the status bar, notifications and rendering noise.

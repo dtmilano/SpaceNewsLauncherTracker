@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# Make sure the CulebraTester2 server answers on localhost:9987: forward the port, and
+# start the server's instrumentation on the device if it is not already running.
+# Honours ANDROID_SERIAL. Both CulebraTester2 APKs must already be installed; see
+# https://github.com/dtmilano/CulebraTester2-public#installation
+set -euo pipefail
+
+readonly PORT=9987
+readonly PKG=com.dtmilano.android.culebratester2
+readonly LOG="${TMPDIR:-/tmp}/culebratester2-${ANDROID_SERIAL:-default}.log"
+
+fatal() { printf 'ct2-server: %s\n' "$*" >&2; exit 1; }
+answers() { curl -sf -m 2 "http://localhost:$PORT/v2/culebra/info" >/dev/null; }
+
+adb get-state >/dev/null 2>&1 || fatal "no device (set ANDROID_SERIAL when several are attached)"
+adb forward "tcp:$PORT" "tcp:$PORT" >/dev/null
+if answers; then
+    printf 'CulebraTester2 %s already running\n' "$(curl -s "http://localhost:$PORT/v2/culebra/info")"
+    exit 0
+fi
+
+for p in "$PKG" "$PKG.test"; do
+    adb shell pm list packages "$p" | grep -qx "package:$p" \
+        || fatal "$p is not installed; see https://github.com/dtmilano/CulebraTester2-public#installation"
+done
+for perm in DUMP PACKAGE_USAGE_STATS CHANGE_CONFIGURATION; do
+    adb shell pm grant --user 0 "$PKG" "android.permission.$perm"
+done
+nohup adb shell am instrument -w -r -e debug false -e class "$PKG.UiAutomatorHelper" \
+    "$PKG.test/androidx.test.runner.AndroidJUnitRunner" >"$LOG" 2>&1 &
+
+for _ in $(seq 1 30); do
+    if answers; then
+        printf 'CulebraTester2 %s started (log: %s; stop: curl -s localhost:%d/quit)\n' \
+            "$(curl -s "http://localhost:$PORT/v2/culebra/info")" "$LOG" "$PORT"
+        exit 0
+    fi
+    sleep 1
+done
+fatal "server did not answer within 30 s; see $LOG"
